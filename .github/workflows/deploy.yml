@@ -24,9 +24,21 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # A repo named <owner>.github.io is served from the domain root; any other
+      # repo is served from /<repo-name>.
+      - id: site
+        env:
+          NAME: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          owner="${OWNER,,}"
+          if [ "${NAME,,}" = "${owner}.github.io" ]; then base=""; else base="/${NAME}"; fi
+          echo "base=${base}" >> "$GITHUB_OUTPUT"
+          echo "url=https://${owner}.github.io${base}" >> "$GITHUB_OUTPUT"
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.site.outputs.base }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.url }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
