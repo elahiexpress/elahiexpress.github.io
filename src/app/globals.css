@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #00c83e;
+  --color-brand-green-dark: #00a334;
+  --color-brand-blue: #1729b8;
+  --color-brand-blue-dark: #101f8f;
+  --color-brand-red: #e5252a;
+  --color-navy: #101828;
+  --color-navy-soft: #1b2437;
+  --color-soft: #f3f7f4;
+  --color-ink: #101828;
+  --color-muted: #475467;
+  --color-line: #e4e9e6;
+
+  --font-display: "Sora Variable", "Anek Telugu Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Noto Sans Telugu Variable", system-ui, sans-serif;
+
+  --radius-xl2: 1.25rem;
+  --radius-xl3: 1.75rem;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -8px rgb(16 24 40 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(16 24 40 / 0.04), 0 24px 48px -16px rgb(23 41 184 / 0.22);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-dash: dash 1.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+}
+
+/* Telugu: switch both families to Telugu-first fonts and loosen line height. */
+html[data-lang="te"] {
+  --font-display: "Anek Telugu Variable", "Sora Variable", system-ui, sans-serif;
+  --font-sans: "Noto Sans Telugu Variable", "Manrope Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+  html[data-lang="te"] h1,
+  html[data-lang="te"] h2,
+  html[data-lang="te"] h3,
+  html[data-lang="te"] h4 {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  html[data-lang="te"] body {
+    line-height: 1.7;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: rgb(0 200 62 / 0.25);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-brand-green/8 px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-wide text-brand-green-dark uppercase;
+  }
+  html[data-lang="te"] .eyebrow {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.85rem;
+  }
+  .section-title {
+    @apply mt-4 text-3xl font-semibold text-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12];
+  }
+  .section-body {
+    @apply mt-4 max-w-2xl text-base text-muted sm:text-lg;
+  }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-[0.95rem] font-semibold transition-[transform,box-shadow,background-color,color] duration-300 select-none;
+  }
+  .btn-primary {
+    @apply bg-brand-green text-navy shadow-[0_10px_30px_-10px_rgb(0_200_62/0.7)] hover:-translate-y-0.5 hover:bg-[#13d950] hover:shadow-[0_16px_36px_-12px_rgb(0_200_62/0.8)];
+  }
+  .btn-blue {
+    @apply bg-brand-blue text-white shadow-[0_10px_30px_-12px_rgb(23_41_184/0.8)] hover:-translate-y-0.5 hover:bg-brand-blue-dark;
+  }
+  .btn-ghost {
+    @apply border border-navy/15 bg-white text-navy hover:-translate-y-0.5 hover:border-brand-blue/40 hover:text-brand-blue;
+  }
+  .card {
+    @apply rounded-xl3 border border-line bg-white shadow-card;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-navy;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.95rem] text-navy placeholder:text-slate-400 transition-[border-color,box-shadow] duration-200 outline-none focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/12;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-brand-red ring-4 ring-brand-red/10;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm font-medium text-brand-red;
+  }
+}
+
+/* Elements revealed by GSAP start hidden only when JS is running. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.js [data-reveal-item] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal],
+  .js [data-reveal-item] {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Hero headline: staggered line entrance in pure CSS so text paints immediately. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(1.5deg);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.rise {
+  animation: rise-in 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 80ms);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
