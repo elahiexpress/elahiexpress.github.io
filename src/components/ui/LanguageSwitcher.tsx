@@ -18,8 +18,8 @@ export function LanguageSwitcher({ className = "", tone = "light" }: { className
     <div
       role="radiogroup"
       aria-label={t.nav.language}
-      className={`relative flex items-center rounded-full p-1 ${
-        dark ? "bg-white/10 ring-1 ring-white/15" : "bg-soft ring-1 ring-navy/8"
+      className={`relative flex items-center rounded-full p-0.5 ${
+        dark ? "bg-white/10 ring-1 ring-white/15" : "bg-white ring-1 ring-navy/12"
       } ${className}`}
     >
       {OPTIONS.map((o) => {
@@ -33,14 +33,14 @@ export function LanguageSwitcher({ className = "", tone = "light" }: { className
             aria-label={o.full}
             lang={o.value}
             onClick={() => setLang(o.value)}
-            className={`relative z-10 rounded-full px-3 py-1.5 text-[0.8rem] font-bold transition-colors ${
+            className={`relative z-10 rounded-full px-3 py-1 text-[0.78rem] font-semibold transition-colors ${
               selected ? (dark ? "text-navy" : "text-white") : dark ? "text-white/70 hover:text-white" : "text-navy/60 hover:text-navy"
             }`}
           >
             {selected && (
               <motion.span
                 layoutId={`lang-pill-${uid}`}
-                className={`absolute inset-0 -z-10 rounded-full ${dark ? "bg-brand-green" : "bg-brand-blue"}`}
+                className={`absolute inset-0 -z-10 rounded-full ${dark ? "bg-white" : "bg-navy"}`}
                 transition={{ type: "spring", stiffness: 500, damping: 36 }}
               />
             )}

@@ -7,7 +7,6 @@ import { useI18n } from "@/i18n/LanguageProvider";
 /**
  * Global scroll-triggered reveals:
  *  - [data-reveal]        fades/slides an element in when it enters the viewport
- *  - [data-reveal-group]  staggers its [data-reveal-item] children
  * Respects prefers-reduced-motion through gsap.matchMedia.
  */
 export function ScrollEffects() {
@@ -24,37 +23,19 @@ export function ScrollEffects() {
         const singles = gsap.utils.toArray<HTMLElement>("[data-reveal]");
         if (reduce) {
           gsap.set(singles, { opacity: 1, y: 0 });
-          gsap.set("[data-reveal-item]", { opacity: 1 });
           return;
         }
         singles.forEach((el) => {
           gsap.to(el, {
             opacity: 1,
             y: 0,
-            duration: 0.9,
-            ease: "power3.out",
+            duration: 1.1,
+            ease: "expo.out",
             delay: Number(el.dataset.revealDelay ?? 0),
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
           });
         });
 
-        gsap.utils.toArray<HTMLElement>("[data-reveal-group]").forEach((group) => {
-          const items = group.querySelectorAll<HTMLElement>("[data-reveal-item]");
-          gsap.fromTo(
-            items,
-            { opacity: 0, y: 36, scale: 0.98 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.8,
-              ease: "power3.out",
-              stagger: 0.09,
-              clearProps: "transform",
-              scrollTrigger: { trigger: group, start: "top 85%", once: true },
-            }
-          );
-        });
       }
     );
 

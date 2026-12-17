@@ -1,17 +1,16 @@
 "use client";
 
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Heart } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
+import { BUSINESS, mailHref, telHref, waHref } from "@/data/business";
 import { Logo } from "./ui/Logo";
 import { LanguageSwitcher } from "./ui/LanguageSwitcher";
 
-const NAV = [
+const LINKS = [
   { href: "#services", key: "services" },
-  { href: "#shipping", key: "shipping" },
+  { href: "#packaging", key: "packaging" },
   { href: "#international", key: "international" },
-  { href: "#how-it-works", key: "howItWorks" },
-  { href: "#tracking", key: "tracking" },
-  { href: "#quote", key: "quote" },
+  { href: "#tracking", key: "track" },
   { href: "#contact", key: "contact" },
 ] as const;
 
@@ -19,48 +18,72 @@ export function SiteFooter() {
   const { t } = useI18n();
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden bg-navy text-white">
-      <div aria-hidden className="h-1.5 bg-gradient-to-r from-brand-green via-brand-blue to-brand-red" />
-      <div className="container-x grid gap-12 py-16 md:grid-cols-12 lg:py-20">
-        <div className="md:col-span-5">
-          <div className="inline-block rounded-2xl bg-white px-4 py-3">
-            <Logo className="h-10 w-auto" />
+    <footer className="bg-white pt-24 sm:pt-32">
+      <div className="wrap">
+        <p
+          lang="en"
+          data-reveal
+          className="font-display text-[2.6rem] leading-[0.98] font-semibold tracking-[-0.045em] text-navy sm:text-7xl lg:text-[7.2rem]"
+        >
+          Carrying the Emotions
+          <br />
+          With Lots of{" "}
+          <span className="whitespace-nowrap">
+            <span className="text-brand-blue">Love.</span>
+            <Heart aria-hidden className="ml-2 inline size-[0.3em] -translate-y-[0.5em] fill-brand-red text-brand-red" />
+          </span>
+        </p>
+        {t.brand.taglineLocal && <p className="mt-4 text-lg text-navy/60">{t.brand.taglineLocal}</p>}
+
+        <div className="mt-20 grid grid-cols-1 gap-12 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Logo className="h-12 w-auto" />
+            <p className="mt-5 text-sm font-semibold text-navy">{t.footer.company}</p>
+            <p className="mt-1 max-w-xs text-sm text-muted">{t.footer.note}</p>
+            <LanguageSwitcher className="mt-6 inline-flex" />
           </div>
-          <p className="mt-6 max-w-sm font-display text-xl leading-snug font-semibold">{t.footer.tagline}</p>
-          <p className="mt-4 max-w-sm text-sm text-white/55">{t.footer.phase}</p>
-          <LanguageSwitcher tone="dark" className="mt-6 w-max" />
-        </div>
-        <nav aria-label={t.footer.explore} className="md:col-span-3">
-          <p className="text-sm font-bold tracking-wide text-brand-green">{t.footer.explore}</p>
-          <ul className="mt-5 space-y-3">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} className="text-white/75 transition-colors hover:text-white">
-                  {t.nav[n.key]}
+          <nav aria-label={t.footer.explore} className="lg:col-span-3 lg:col-start-6">
+            <p className="text-[0.8rem] font-semibold text-navy/50">{t.footer.explore}</p>
+            <ul className="mt-4 space-y-2.5">
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-[0.98rem] font-medium text-navy">
+                    <span className="link-u">{t.nav[l.key]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="lg:col-span-4">
+            <p className="text-[0.8rem] font-semibold text-navy/50">{t.footer.reachUs}</p>
+            <ul className="mt-4 space-y-2.5 text-[0.98rem] font-medium text-navy">
+              <li>
+                <a href={telHref}><span className="link-u">{BUSINESS.phoneDisplay}</span></a>
+              </li>
+              <li>
+                <a href={waHref(t.wa.hello)} target="_blank" rel="noopener noreferrer">
+                  <span className="link-u">{t.nav.whatsapp}</span>
                 </a>
               </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="md:col-span-4">
-          <p className="text-sm font-bold tracking-wide text-brand-green">{t.footer.services}</p>
-          <ul className="mt-5 space-y-3">
-            {t.footer.serviceLinks.map((s) => (
-              <li key={s}>
-                <a href="#services" className="text-white/75 transition-colors hover:text-white">
-                  {s}
-                </a>
+              <li>
+                <a href={mailHref}><span className="link-u">{BUSINESS.email}</span></a>
               </li>
-            ))}
-          </ul>
+              <li>
+                <address className="text-sm leading-relaxed font-normal text-muted not-italic" lang="en">
+                  {BUSINESS.addressLines.join(" ")}
+                </address>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col items-start justify-between gap-4 py-6 text-sm text-white/55 sm:flex-row sm:items-center">
+
+      <div className="mt-16 bg-navy text-white/70">
+        <div className="wrap flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {t.footer.company}. {t.footer.rights}
+            © {year} {BUSINESS.name}. {t.footer.rights}
           </p>
-          <a href="#top" className="inline-flex items-center gap-2 font-semibold text-white/80 hover:text-white">
+          <a href="#top" className="inline-flex items-center gap-2 font-semibold text-white">
             {t.footer.backToTop}
             <ArrowUp aria-hidden className="size-4" />
           </a>

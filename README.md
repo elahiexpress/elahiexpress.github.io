@@ -5,8 +5,10 @@ Phase 1 is frontend only: no backend, no live tracking, no form submission.
 
 ## Stack
 
-Next.js (static export) · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Motion · Lucide icons.
-All visuals (route map, parcel, city and network scenes) are drawn in code (SVG/CSS), no stock photos.
+Next.js (static export) · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Motion · Three.js
+(React Three Fiber) · Lucide icons. All visuals are drawn in code, no stock photos: the 3D globe and
+parcel in the hero (`src/components/visuals/HeroScene.tsx`), the reach rings, the CSS 3D packaging box and
+the dotted route map.
 English and Telugu, with a language switcher (`src/i18n/dictionary.ts`).
 
 ## Run locally
@@ -26,18 +28,20 @@ npm run lint       # type check
 Turn it on once in **Settings → Pages → Source: GitHub Actions**.
 GitHub Pages needs the repository to be public, or a paid GitHub plan for a private one.
 
-## Placeholders still to fill
+## Business details
 
-In `src/i18n/dictionary.ts` (`contact`), and the map in `src/components/sections/Contact.tsx`:
-office address, phone, email, working hours and map location. Discount details in `benefits` are worded
-as "ask about…" until real offers are confirmed.
+Name, tagline, phone/WhatsApp, email and address live in one place: `src/data/business.ts`
+(with the `tel:`, `mailto:`, WhatsApp and Google Maps links). Exact opening hours are not confirmed yet,
+so the site says "Regular business hours. Please call to confirm timings." Discounts are worded as
+"ask us about…" until real offers are confirmed. No reviews, ratings, rates or delivery guarantees are shown.
 
 ## Phase 2 integration points
 
 - **Tracking:** `src/components/sections/Tracking.tsx` — validated input; replace the Phase 2 notice with an API call.
 - **Quote form:** `onValidSubmit` in `src/components/sections/QuoteForm.tsx` — send the validated data to the backend.
-- **Contact map:** replace the illustrated placeholder in `Contact.tsx` with a real map embed.
+  Until then, a valid form offers to send the details on WhatsApp; the page itself sends nothing.
 
 ## Regenerating the world map
 
-`node scripts/generate-map.mjs` writes `public/visuals/world-dots*.svg` and `src/data/world-map.ts`.
+`node scripts/generate-map.mjs` writes `public/visuals/world-dots*.svg`, `src/data/world-map.ts`
+and the globe points in `src/data/globe-points.ts`.

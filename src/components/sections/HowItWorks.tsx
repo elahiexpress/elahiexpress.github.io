@@ -1,78 +1,39 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { MessageCircle, Calculator, PackageCheck, Heart } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { SectionHeading } from "../ui/SectionHeading";
-import { getGsap } from "@/lib/gsap";
 
-const ICONS = [MessageCircle, Calculator, PackageCheck, Heart];
-
+/** Four steps on one line, with a rule that draws across as it scrolls in. */
 export function HowItWorks() {
   const { t } = useI18n();
-  const root = useRef<HTMLElement>(null);
-
-  // Draw the connecting route and roll a parcel along it as the section scrolls by.
-  useEffect(() => {
-    const { gsap } = getGsap();
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      const path = root.current!.querySelector<SVGPathElement>("[data-line]");
-      const dot = root.current!.querySelector<SVGGElement>("[data-runner]");
-      if (!path || !dot) return;
-      const len = path.getTotalLength();
-      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: root.current, start: "top 65%", end: "bottom 75%", scrub: 0.6 },
-      });
-      tl.to(path, { strokeDashoffset: 0, ease: "none" }, 0).to(
-        dot,
-        { ease: "none", motionPath: { path, align: path, alignOrigin: [0.5, 0.5] } },
-        0
-      );
-    });
-    return () => mm.revert();
-  }, []);
-
   return (
-    <section ref={root} id="how-it-works" aria-labelledby="how-title" className="relative bg-soft py-24 sm:py-28 lg:py-32">
-      <div className="container-x">
-        <SectionHeading id="how-title" align="center" eyebrow={t.how.eyebrow} title={t.how.title} />
-
-        <div className="relative mt-16">
-          {/* desktop connecting line */}
-          <svg aria-hidden viewBox="0 0 1200 80" preserveAspectRatio="none" className="absolute top-6 left-0 hidden h-20 w-full lg:block">
-            <path d="M150 40 C 300 0, 450 80, 600 40 S 900 0, 1050 40" fill="none" stroke="#1729B8" strokeOpacity=".12" strokeWidth="3" strokeDasharray="6 8" />
-            <path data-line d="M150 40 C 300 0, 450 80, 600 40 S 900 0, 1050 40" fill="none" stroke="#00C83E" strokeWidth="3" strokeLinecap="round" />
-            <g data-runner>
-              <rect x="-9" y="-9" width="18" height="18" rx="3" fill="#D29A5C" />
-              <rect x="-2" y="-9" width="4" height="18" fill="#00C83E" />
-            </g>
-          </svg>
-
-          <ol data-reveal-group className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.how.steps.map((s, i) => {
-              const Icon = ICONS[i];
-              return (
-                <li key={s.title} data-reveal-item className="relative text-center">
-                  <div className="group mx-auto flex size-28 items-center justify-center">
-                    <span className="relative grid size-24 place-items-center rounded-full bg-white shadow-card ring-1 ring-line transition-transform duration-500 group-hover:scale-105">
-                      <Icon aria-hidden className="size-9 text-brand-blue" strokeWidth={1.6} />
-                      <span className="absolute -top-1 -right-1 grid size-9 place-items-center rounded-full bg-navy font-display text-sm font-bold text-white ring-4 ring-soft">
-                        {i + 1}
-                      </span>
-                    </span>
-                  </div>
-                  <p className="sr-only">
-                    {t.how.stepLabel} {i + 1}
-                  </p>
-                  <h3 className="mt-5 text-xl font-semibold text-navy">{s.title}</h3>
-                  <p className="mx-auto mt-2 max-w-xs text-muted">{s.body}</p>
-                </li>
-              );
-            })}
-          </ol>
+    <section id="how-it-works" aria-labelledby="how-title" className="py-28 sm:py-36">
+      <div className="wrap">
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p data-reveal className="kicker">{t.how.label}</p>
+            <h2 id="how-title" data-reveal className="display mt-6">
+              {t.how.title}
+            </h2>
+          </div>
         </div>
+        <ol className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
+          {t.how.steps.map((s, i) => (
+            <li key={s.title} data-reveal data-reveal-delay={i * 0.08} className="relative">
+              <div className="flex items-center gap-3">
+                <span
+                  className={`grid size-9 place-items-center rounded-full text-sm font-semibold ${
+                    i === 3 ? "bg-brand-red text-white" : "bg-navy text-white"
+                  }`}
+                >
+                  {i + 1}
+                </span>
+                <span aria-hidden className="h-px flex-1 bg-line" />
+              </div>
+              <h3 className="mt-6 font-display text-xl font-semibold text-navy">{s.title}</h3>
+              <p className="mt-2 max-w-[18rem] text-[0.98rem] leading-relaxed text-muted">{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

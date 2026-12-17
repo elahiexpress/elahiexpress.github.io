@@ -2,16 +2,17 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Search, Info, PackageCheck, Truck, Navigation, Heart, ScanLine } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { SectionHeading } from "../ui/SectionHeading";
+import { telHref, waHref } from "@/data/business";
+import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
-const STAGE_ICONS = [PackageCheck, Truck, Navigation, Heart];
 const PATTERN = /^[A-Za-z0-9-]{6,30}$/;
 
 /**
- * Visual tracking interface only. No API is called and no shipment data is
- * shown; a valid entry reveals a clear "Phase 2" notice.
+ * Tracking interface only. No API is called and no shipment data is shown;
+ * a valid entry explains that online tracking is coming and offers call or
+ * WhatsApp instead. Phase 2: replace `onValid` with the tracking API call.
  */
 export function Tracking() {
   const { t } = useI18n();
@@ -21,55 +22,51 @@ export function Tracking() {
   const inputId = useId();
   const errId = `${inputId}-err`;
 
+  const onValid = () => setNotice(true);
+
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const v = value.trim();
-    if (!v) {
-      setError("empty");
-      setNotice(false);
-      return;
-    }
-    if (!PATTERN.test(v)) {
-      setError("format");
-      setNotice(false);
-      return;
-    }
+    if (!v) return (setError("empty"), setNotice(false));
+    if (!PATTERN.test(v)) return (setError("format"), setNotice(false));
     setError("");
-    setNotice(true);
+    onValid();
   };
 
   return (
-    <section id="tracking" aria-labelledby="tracking-title" className="relative bg-soft py-24 sm:py-28 lg:py-32">
-      <div className="container-x grid items-center gap-14 lg:grid-cols-12">
+    <section id="tracking" aria-labelledby="tracking-title" className="border-t border-line py-28 sm:py-36">
+      <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionHeading id="tracking-title" eyebrow={t.tracking.eyebrow} title={t.tracking.title} body={t.tracking.body} />
+          <p data-reveal className="kicker">{t.tracking.label}</p>
+          <h2 id="tracking-title" data-reveal className="display mt-6">
+            {t.tracking.title}
+          </h2>
+          <p data-reveal className="lede mt-6 max-w-sm">{t.tracking.body}</p>
+        </div>
 
-          <form data-reveal noValidate onSubmit={onSubmit} className="mt-9" aria-describedby={error ? errId : undefined}>
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-14">
+          <form data-reveal noValidate onSubmit={onSubmit}>
             <label htmlFor={inputId} className="field-label">
               {t.tracking.inputLabel}
             </label>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <div className="relative flex-1">
-                <ScanLine aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-navy/35" />
-                <input
-                  id={inputId}
-                  name="tracking"
-                  value={value}
-                  onChange={(e) => {
-                    setValue(e.target.value);
-                    if (error) setError("");
-                  }}
-                  placeholder={t.tracking.placeholder}
-                  autoComplete="off"
-                  inputMode="text"
-                  aria-invalid={error ? "true" : "false"}
-                  aria-describedby={error ? errId : undefined}
-                  className="field !rounded-full !py-3.5 !pl-12 font-semibold tracking-wide uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case"
-                />
-              </div>
-              <button type="submit" className="btn btn-blue">
-                <Search aria-hidden className="size-4" />
+            <div className="flex items-end gap-4 border-b-2 border-navy focus-within:border-brand-blue">
+              <input
+                id={inputId}
+                name="tracking"
+                value={value}
+                onChange={(e) => {
+                  setValue(e.target.value);
+                  if (error) setError("");
+                }}
+                placeholder={t.tracking.placeholder}
+                autoComplete="off"
+                aria-invalid={error ? "true" : "false"}
+                aria-describedby={error ? errId : undefined}
+                className="min-w-0 flex-1 bg-transparent py-4 font-display text-2xl font-semibold tracking-wide text-navy uppercase outline-none placeholder:text-lg placeholder:font-normal placeholder:tracking-normal placeholder:text-navy/30 placeholder:normal-case sm:text-3xl"
+              />
+              <button type="submit" className="btn btn-ink mb-3 !min-h-11 !px-5">
                 {t.tracking.button}
+                <ArrowRight aria-hidden className="arrow size-4" />
               </button>
             </div>
             <p id={errId} role="alert" className="field-error min-h-[1.5rem]">
@@ -77,73 +74,47 @@ export function Tracking() {
             </p>
           </form>
 
-          <AnimatePresence>
-            {notice && (
-              <motion.div
-                role="status"
-                initial={{ opacity: 0, y: 12, height: 0 }}
-                animate={{ opacity: 1, y: 0, height: "auto" }}
-                exit={{ opacity: 0, y: 8, height: 0 }}
-                transition={{ duration: 0.35 }}
-                className="overflow-hidden"
-              >
-                <div className="mt-2 flex gap-4 rounded-2xl border border-brand-blue/20 bg-white p-5 shadow-card">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-blue/10">
-                    <Info aria-hidden className="size-5 text-brand-blue" />
-                  </span>
-                  <div>
-                    <p className="font-semibold text-navy">{t.tracking.phaseTitle}</p>
-                    <p className="mt-1 text-sm text-muted">{t.tracking.phaseBody}</p>
+          <div role="status" aria-live="polite">
+            <AnimatePresence>
+              {notice && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-4 border-l-2 border-brand-blue bg-paper p-6"
+                >
+                  <p className="font-display text-lg font-semibold text-navy">{t.tracking.phaseTitle}</p>
+                  <p className="mt-2 text-[0.98rem] leading-relaxed text-muted">{t.tracking.phaseBody}</p>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <a href={telHref} className="btn btn-line !min-h-11">
+                      <Phone aria-hidden className="size-4" />
+                      {t.nav.call}
+                    </a>
+                    <a
+                      href={waHref(`${t.wa.hello} Tracking number: ${value.trim().toUpperCase()}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-green !min-h-11"
+                    >
+                      <WhatsAppIcon className="size-4" />
+                      {t.nav.whatsapp}
+                    </a>
                   </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
-        {/* Visual preview of the tracking screen: empty states only, no data */}
-        <div data-reveal className="lg:col-span-7">
-          <figure className="relative rounded-[2rem] bg-white p-6 shadow-lift ring-1 ring-line sm:p-10">
-            <figcaption className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 rounded-full bg-brand-red/10 px-3 py-1 text-xs font-bold text-brand-red">
-                <span className="size-1.5 rounded-full bg-brand-red" />
-                {t.tracking.previewLabel}
-              </span>
-              <span className="text-xs font-semibold text-muted">Phase 2</span>
-            </figcaption>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {[0, 1].map((k) => (
-                <div key={k} className="rounded-2xl bg-soft p-4">
-                  <div className="h-2.5 w-16 rounded-full bg-navy/10" />
-                  <div className="mt-3 h-4 w-32 rounded-full bg-navy/15" />
-                </div>
-              ))}
-            </div>
-
-            <ol className="relative mt-10 grid grid-cols-4 gap-2">
-              <span aria-hidden className="absolute top-6 right-[12.5%] left-[12.5%] h-1 rounded-full bg-navy/8" />
-              {t.tracking.previewStages.map((s, i) => {
-                const Icon = STAGE_ICONS[i];
-                return (
-                  <li key={s} className="relative flex flex-col items-center text-center">
-                    <span className="relative grid size-12 place-items-center rounded-full border-2 border-dashed border-navy/15 bg-white">
-                      <Icon aria-hidden className="size-5 text-navy/30" />
-                    </span>
-                    <span className="mt-3 text-xs font-semibold text-navy/50 sm:text-sm">{s}</span>
-                  </li>
-                );
-              })}
-            </ol>
-
-            <div className="mt-10 rounded-2xl border border-dashed border-navy/15 p-6 text-center">
-              <p className="text-sm font-semibold text-navy/45">{t.tracking.previewEmpty}</p>
-              <div className="mx-auto mt-4 flex max-w-sm flex-col gap-2">
-                <div className="h-2.5 rounded-full bg-navy/8" />
-                <div className="mx-auto h-2.5 w-2/3 rounded-full bg-navy/8" />
-              </div>
-            </div>
-          </figure>
+          {/* The stages a shipment will show once tracking is connected (no data). */}
+          <ol aria-label={t.tracking.previewLabel} className="mt-10 grid grid-cols-4 gap-3">
+            {t.tracking.previewStages.map((s) => (
+              <li key={s}>
+                <span aria-hidden className="block h-1 rounded-full bg-navy/10" />
+                <span className="mt-2 block text-xs font-medium text-navy/45">{s}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

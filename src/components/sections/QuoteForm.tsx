@@ -2,9 +2,10 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Info, Send, RotateCcw, CircleAlert, Lock } from "lucide-react";
+import { ArrowRight, RotateCcw, CircleAlert } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { SectionHeading } from "../ui/SectionHeading";
+import { waHref } from "@/data/business";
+import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
 type Values = {
   name: string;
@@ -100,25 +101,36 @@ export function QuoteForm() {
 
   const errorCount = Object.keys(errors).length;
 
-  return (
-    <section id="quote" aria-labelledby="quote-title" className="relative overflow-hidden py-24 sm:py-28 lg:py-32">
-      <div aria-hidden className="absolute top-1/3 -right-40 -z-10 size-[36rem] rounded-full bg-brand-green/10 blur-3xl" />
-      <div className="container-x grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <SectionHeading id="quote-title" eyebrow={t.quote.eyebrow} title={t.quote.title} body={t.quote.body} />
-          <div data-reveal className="mt-8 flex items-start gap-3 rounded-2xl bg-soft p-5 text-sm text-muted">
-            <Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-blue" />
-            <span>{t.quote.phaseBody}</span>
-          </div>
-        </div>
+  // The visitor can choose to send their own details on WhatsApp; nothing is sent by this page.
+  const waMessage = [
+    t.quote.waIntro,
+    `${t.quote.fields.name}: ${values.name.trim()}`,
+    `${t.quote.fields.phone}: ${values.phone.trim()}`,
+    values.email.trim() && `${t.quote.fields.email}: ${values.email.trim()}`,
+    `${t.quote.fields.service}: ${t.quote.serviceOptions[Number(values.service)] ?? ""}`,
+    `${t.quote.fields.from}: ${values.from.trim()}`,
+    `${t.quote.fields.to}: ${values.to.trim()}`,
+    `${t.quote.fields.weight}: ${values.weight}`,
+    `${t.quote.fields.type}: ${t.quote.typeOptions[Number(values.type)]}`,
+    values.message.trim(),
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-        <form
-          ref={formRef}
-          data-reveal
-          noValidate
-          onSubmit={onSubmit}
-          className="rounded-[2rem] border border-line bg-white p-6 shadow-lift sm:p-10 lg:col-span-8"
-        >
+  return (
+    <form
+      id="quote"
+      ref={formRef}
+      noValidate
+      onSubmit={onSubmit}
+      aria-labelledby="quote-title"
+      className="bg-white p-6 ring-1 ring-line sm:p-10"
+    >
+      <p className="kicker">{t.quote.label}</p>
+      <h3 id="quote-title" className="mt-4 font-display text-2xl font-semibold text-navy sm:text-3xl">
+        {t.quote.title}
+      </h3>
+      <p className="mt-2 mb-8 text-[0.98rem] text-muted">{t.quote.body}</p>
           <AnimatePresence>
             {touched && errorCount > 0 && (
               <motion.p
@@ -126,7 +138,7 @@ export function QuoteForm() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                className="mb-6 flex items-center gap-2 overflow-hidden rounded-xl bg-brand-red/8 px-4 py-3 text-sm font-semibold text-brand-red"
+                className="mb-6 flex items-center gap-2 overflow-hidden bg-brand-red/8 px-4 py-3 text-sm font-semibold text-brand-red"
               >
                 <CircleAlert aria-hidden className="size-4 shrink-0" />
                 {t.quote.errorSummary}
@@ -134,7 +146,7 @@ export function QuoteForm() {
             )}
           </AnimatePresence>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
             <div>
               <label htmlFor={id("name")} className="field-label">
                 {t.quote.fields.name}
@@ -163,7 +175,7 @@ export function QuoteForm() {
                 {t.quote.fields.service}
                 <Req />
               </label>
-              <select id={id("service")} className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23101828%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[right_1rem_center] bg-no-repeat pr-11" value={values.service} onChange={set("service")} required {...errorProps("service")}>
+              <select id={id("service")} className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23101828%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[right_0.25rem_center] bg-no-repeat pr-8" value={values.service} onChange={set("service")} required {...errorProps("service")}>
                 {t.quote.serviceOptions.map((o, i) => (
                   <option key={o} value={i === 0 ? "" : String(i)} disabled={i === 0}>
                     {o}
@@ -205,7 +217,7 @@ export function QuoteForm() {
                     <label
                       key={o}
                       className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-brand-blue ${
-                        checked ? "border-brand-blue bg-brand-blue text-white" : "border-line bg-white text-navy hover:border-brand-blue/40"
+                        checked ? "border-navy bg-navy text-white" : "border-navy/15 bg-white text-navy hover:border-navy"
                       }`}
                     >
                       <input type="radio" name={`${uid}-type`} value={String(i)} checked={checked} onChange={set("type")} className="sr-only" />
@@ -219,16 +231,16 @@ export function QuoteForm() {
               <label htmlFor={id("message")} className="field-label">
                 {t.quote.fields.message}
               </label>
-              <textarea id={id("message")} className="field min-h-28 resize-y" value={values.message} onChange={set("message")} placeholder={t.quote.placeholders.message} rows={4} />
+              <textarea id={id("message")} className="field min-h-24 resize-y" value={values.message} onChange={set("message")} placeholder={t.quote.placeholders.message} rows={4} />
             </div>
           </div>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <button type="submit" className="btn btn-primary">
-              <Send aria-hidden className="size-4" />
+            <button type="submit" className="btn btn-ink">
               {t.quote.submit}
+              <ArrowRight aria-hidden className="arrow size-4" />
             </button>
-            <button type="button" onClick={onReset} className="btn btn-ghost">
+            <button type="button" onClick={onReset} className="btn btn-line">
               <RotateCcw aria-hidden className="size-4" />
               {t.quote.reset}
             </button>
@@ -241,20 +253,17 @@ export function QuoteForm() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mt-6 flex gap-4 rounded-2xl border border-brand-blue/20 bg-brand-blue/5 p-5"
+                className="mt-6 border-l-2 border-brand-green bg-paper p-6"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-blue/10">
-                  <Info aria-hidden className="size-5 text-brand-blue" />
-                </span>
-                <div>
-                  <p className="font-semibold text-navy">{t.quote.phaseTitle}</p>
-                  <p className="mt-1 text-sm text-muted">{t.quote.phaseBody}</p>
-                </div>
+                <p className="font-display text-lg font-semibold text-navy">{t.quote.phaseTitle}</p>
+                <p className="mt-1.5 text-[0.95rem] text-muted">{t.quote.phaseBody}</p>
+                <a href={waHref(waMessage)} target="_blank" rel="noopener noreferrer" className="btn btn-green mt-5 !min-h-11">
+                  <WhatsAppIcon className="size-4" />
+                  {t.quote.sendWhatsapp}
+                </a>
               </motion.div>
             )}
           </AnimatePresence>
-        </form>
-      </div>
-    </section>
+    </form>
   );
 }
