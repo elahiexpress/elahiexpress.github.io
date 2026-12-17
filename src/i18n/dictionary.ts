@@ -44,6 +44,8 @@ const en = {
   statement: {
     label: "Our promise",
     text: "Every parcel carries someone's emotions. A gift for family far away, papers for a new beginning, a little piece of home. We pack each one with care and carry it with love, from Pulivendula to the world.",
+    steps: ["Packed with care", "Carried with love", "Delivered to the people waiting"],
+    visualLabel: "A heart, a letter and a gift are packed into a box, carried by an Elahi Express van, and delivered to another home, where the heart rises out of the box.",
   },
   services: {
     label: "Services",
@@ -225,6 +227,8 @@ const te: Dict = {
   statement: {
     label: "మా వాగ్దానం",
     text: "ప్రతి పార్సెల్‌లో ఎవరిదో ఒకరి భావోద్వేగం ఉంటుంది. దూరంగా ఉన్న కుటుంబానికి ఒక బహుమతి, కొత్త ప్రారంభానికి కావలసిన పత్రాలు, ఇంటి జ్ఞాపకం. ప్రతి దాన్నీ జాగ్రత్తగా ప్యాక్ చేసి, ప్రేమతో పులివెందుల నుంచి ప్రపంచమంతా చేరుస్తాం.",
+    steps: ["జాగ్రత్తగా ప్యాక్ చేస్తాం", "ప్రేమతో తీసుకెళ్తాం", "ఎదురుచూస్తున్న వారికి అందిస్తాం"],
+    visualLabel: "ఒక హార్ట్, ఉత్తరం, బహుమతి బాక్స్‌లో ప్యాక్ చేసి, Elahi Express వ్యాన్‌లో తీసుకెళ్లి, మరో ఇంటికి అందిస్తారు. అక్కడ బాక్స్ నుంచి హార్ట్ పైకి లేస్తుంది.",
   },
   services: {
     label: "సేవలు",

@@ -6,6 +6,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { telHref, waHref } from "@/data/business";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
+import { TrackArt } from "../visuals/IsoArt";
 
 const PATTERN = /^[A-Za-z0-9-]{6,30}$/;
 
@@ -42,6 +43,9 @@ export function Tracking() {
             {t.tracking.title}
           </h2>
           <p data-reveal className="lede mt-6 max-w-sm">{t.tracking.body}</p>
+          <div data-reveal className="mt-10 max-w-[420px]">
+            <TrackArt />
+          </div>
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7 lg:pt-14">

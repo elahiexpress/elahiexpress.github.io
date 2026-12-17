@@ -5,6 +5,7 @@ import { useI18n } from "@/i18n/LanguageProvider";
 import { BUSINESS, mailHref, mapsHref, telHref, waHref } from "@/data/business";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 import { QuoteForm } from "./QuoteForm";
+import { ShopArt } from "../visuals/IsoArt";
 
 export function Contact() {
   const { t } = useI18n();
@@ -20,6 +21,9 @@ export function Contact() {
             {t.contact.title}
           </h2>
           <p data-reveal className="lede mt-6 max-w-md">{t.contact.body}</p>
+          <div data-reveal className="mt-10 max-w-[420px]">
+            <ShopArt />
+          </div>
 
           <dl data-reveal className="mt-12 border-b border-line">
             <div className={row}>
