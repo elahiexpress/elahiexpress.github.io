@@ -1,6 +1,7 @@
 "use client";
 
 import { useI18n } from "@/i18n/LanguageProvider";
+import { StepArt } from "../visuals/IsoArt";
 
 /** Four steps on one line, with a rule that draws across as it scrolls in. */
 export function HowItWorks() {
@@ -19,6 +20,9 @@ export function HowItWorks() {
         <ol className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
           {t.how.steps.map((s, i) => (
             <li key={s.title} data-reveal data-reveal-delay={i * 0.08} className="relative">
+              <div className="mb-6 flex h-44 items-end justify-center rounded-3xl bg-paper px-4 pt-4 lg:h-48">
+                <StepArt i={i} />
+              </div>
               <div className="flex items-center gap-3">
                 <span
                   className={`grid size-9 place-items-center rounded-full text-sm font-semibold ${

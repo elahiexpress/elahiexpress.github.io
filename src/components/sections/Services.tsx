@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { waHref } from "@/data/business";
 import { ServiceGlyph } from "../ui/ServiceGlyph";
+import { ServiceArt } from "../visuals/ServiceArt";
 
 export function Services() {
   const { t, lang } = useI18n();
@@ -28,32 +29,38 @@ export function Services() {
                 aria-hidden
                 className="absolute inset-0 origin-left scale-x-0 bg-paper transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
               />
-              <div className="relative grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 gap-y-2 py-7 sm:py-9 lg:grid-cols-12 lg:items-center lg:gap-x-8">
-                <span className="pt-2 font-display text-xs font-semibold text-navy/40 tabular-nums lg:col-span-1 lg:pt-0">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3
-                  className={`font-display font-semibold text-navy transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 lg:col-span-5 ${
-                    te ? "text-2xl leading-snug sm:text-3xl lg:text-[2.2rem]" : "text-[1.7rem] leading-tight tracking-[-0.03em] sm:text-4xl lg:text-[2.6rem]"
-                  }`}
-                >
-                  {s.title}
-                </h3>
-                <ServiceGlyph
-                  name={s.key}
-                  className="row-span-2 size-12 text-navy sm:size-14 lg:order-last lg:col-span-1 lg:row-span-1 lg:ml-auto lg:size-16"
-                />
-                <div className="col-start-2 lg:col-span-5 lg:col-start-auto">
-                  <p className="max-w-md text-[0.98rem] leading-relaxed text-muted">{s.body}</p>
-                  <a
-                    href={waHref(`${t.wa.about} ${s.title}.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-green-dark transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
-                  >
-                    {t.services.ask}
-                    <ArrowUpRight aria-hidden className="size-4" />
-                  </a>
+              <div className="relative grid grid-cols-1 gap-y-5 py-8 sm:py-10 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+                <div className="lg:col-span-7">
+                  <div className="flex items-center gap-4 sm:gap-5">
+                    <span className="w-6 shrink-0 font-display text-xs font-semibold text-navy/40 tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="svc-icon size-14 shrink-0 sm:size-16">
+                      <ServiceGlyph name={s.key} className="size-14 text-navy sm:size-16" />
+                    </span>
+                    <h3
+                      className={`font-display font-semibold text-navy transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 ${
+                        te ? "text-2xl leading-snug sm:text-3xl lg:text-[2.1rem]" : "text-[1.6rem] leading-tight tracking-[-0.03em] sm:text-4xl lg:text-[2.4rem]"
+                      }`}
+                    >
+                      {s.title}
+                    </h3>
+                  </div>
+                  <div className="mt-4 sm:pl-[calc(1.5rem+4rem+2.5rem)] lg:mt-5">
+                    <p className="max-w-md text-[0.98rem] leading-relaxed text-muted">{s.body}</p>
+                    <a
+                      href={waHref(`${t.wa.about} ${s.title}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-green-dark"
+                    >
+                      {t.services.ask}
+                      <ArrowUpRight aria-hidden className="size-4" />
+                    </a>
+                  </div>
+                </div>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-[#f3f5f9] ring-1 ring-line lg:col-span-5">
+                  <ServiceArt name={s.key} labels={t.services.mapLabels} />
                 </div>
               </div>
             </li>

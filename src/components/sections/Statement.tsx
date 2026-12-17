@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { getGsap } from "@/lib/gsap";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { BUSINESS } from "@/data/business";
+import { EmotionScene } from "../visuals/EmotionScene";
 
 /** The brand promise as a large statement; words fill in as you scroll. */
 export function Statement() {
@@ -56,6 +57,11 @@ export function Statement() {
             </span>
           ))}
         </p>
+      </div>
+      <div className="wrap mt-16 sm:mt-20 lg:mt-24">
+        <div data-reveal className="mx-auto max-w-[1080px]">
+          <EmotionScene label={t.statement.visualLabel} steps={t.statement.steps} />
+        </div>
       </div>
     </section>
   );

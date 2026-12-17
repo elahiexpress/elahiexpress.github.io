@@ -44,15 +44,18 @@ const en = {
   statement: {
     label: "Our promise",
     text: "Every parcel carries someone's emotions. A gift for family far away, papers for a new beginning, a little piece of home. We pack each one with care and carry it with love, from Pulivendula to the world.",
+    steps: ["Packed with care", "Carried with love", "Delivered to the people waiting"],
+    visualLabel: "A heart, a letter and a gift are packed into a box, carried by an Elahi Express van, and delivered to another home, where the heart rises out of the box.",
   },
   services: {
     label: "Services",
     title: "Everything we carry, and how we carry it.",
     body: "From the next street to another country, every shipment gets the same care.",
     ask: "Ask on WhatsApp",
+    mapLabels: { ap: "Andhra Pradesh", ts: "Telangana", offer: "Offers" },
     items: [
       { key: "local", title: "Local courier", body: "Parcels and documents delivered locally, handled with the same care as our longest routes." },
-      { key: "state", title: "State-level courier", body: "Delivery to cities and towns across Andhra Pradesh." },
+      { key: "state", title: "State-level courier", body: "Delivery to cities and towns across Andhra Pradesh and Telangana." },
       { key: "national", title: "National courier", body: "Shipping to destinations across India." },
       { key: "international", title: "International courier", body: "Send parcels and documents from India to your people abroad." },
       { key: "packaging", title: "Parcel packaging", body: "Careful, professional packing so your parcel arrives the way it left." },
@@ -64,7 +67,8 @@ const en = {
     label: "Reach",
     title: "From one doorstep to the world.",
     origin: "Pulivendula",
-    visualLabel: "Circles widening from Pulivendula: local, state, national and international",
+    india: "India",
+    visualLabel: "A map zooming out from Pulivendula to Andhra Pradesh and Telangana, then India, then the whole world",
     stages: [
       { label: "Local", title: "Close to home", body: "Parcels and documents within your area." },
       { label: "State", title: "Across Andhra Pradesh", body: "Cities and towns across the state." },
@@ -225,15 +229,18 @@ const te: Dict = {
   statement: {
     label: "మా వాగ్దానం",
     text: "ప్రతి పార్సెల్‌లో ఎవరిదో ఒకరి భావోద్వేగం ఉంటుంది. దూరంగా ఉన్న కుటుంబానికి ఒక బహుమతి, కొత్త ప్రారంభానికి కావలసిన పత్రాలు, ఇంటి జ్ఞాపకం. ప్రతి దాన్నీ జాగ్రత్తగా ప్యాక్ చేసి, ప్రేమతో పులివెందుల నుంచి ప్రపంచమంతా చేరుస్తాం.",
+    steps: ["జాగ్రత్తగా ప్యాక్ చేస్తాం", "ప్రేమతో తీసుకెళ్తాం", "ఎదురుచూస్తున్న వారికి అందిస్తాం"],
+    visualLabel: "ఒక హార్ట్, ఉత్తరం, బహుమతి బాక్స్‌లో ప్యాక్ చేసి, Elahi Express వ్యాన్‌లో తీసుకెళ్లి, మరో ఇంటికి అందిస్తారు. అక్కడ బాక్స్ నుంచి హార్ట్ పైకి లేస్తుంది.",
   },
   services: {
     label: "సేవలు",
     title: "మేము ఏమి చేరుస్తాం, ఎలా చేరుస్తాం.",
     body: "పక్క వీధి నుంచి మరో దేశం వరకు, ప్రతి షిప్‌మెంట్‌కు అదే జాగ్రత్త.",
     ask: "వాట్సాప్‌లో అడగండి",
+    mapLabels: { ap: "ఆంధ్రప్రదేశ్", ts: "తెలంగాణ", offer: "ఆఫర్లు" },
     items: [
       { key: "local", title: "లోకల్ కొరియర్", body: "పార్సెల్స్, డాక్యుమెంట్లు స్థానికంగా డెలివరీ, మా దూర ప్రయాణాల లాగే అదే జాగ్రత్తతో." },
-      { key: "state", title: "రాష్ట్ర స్థాయి కొరియర్", body: "ఆంధ్రప్రదేశ్‌లోని నగరాలు, పట్టణాలకు డెలివరీ." },
+      { key: "state", title: "రాష్ట్ర స్థాయి కొరియర్", body: "ఆంధ్రప్రదేశ్, తెలంగాణలోని నగరాలు, పట్టణాలకు డెలివరీ." },
       { key: "national", title: "జాతీయ కొరియర్", body: "భారతదేశం అంతటా గమ్యస్థానాలకు షిప్పింగ్." },
       { key: "international", title: "అంతర్జాతీయ కొరియర్", body: "భారతదేశం నుంచి విదేశాల్లో ఉన్న మీ వారికి పార్సెల్స్, డాక్యుమెంట్లు పంపండి." },
       { key: "packaging", title: "పార్సెల్ ప్యాకేజింగ్", body: "జాగ్రత్తైన, ప్రొఫెషనల్ ప్యాకింగ్, మీ పార్సెల్ పంపిన స్థితిలోనే చేరేలా." },
@@ -245,7 +252,8 @@ const te: Dict = {
     label: "విస్తృతి",
     title: "ఒక గుమ్మం నుంచి ప్రపంచం వరకు.",
     origin: "పులివెందుల",
-    visualLabel: "పులివెందుల నుంచి విస్తరిస్తున్న వలయాలు: లోకల్, రాష్ట్రం, దేశం, అంతర్జాతీయం",
+    india: "భారతదేశం",
+    visualLabel: "పులివెందుల నుంచి ఆంధ్రప్రదేశ్, తెలంగాణ, భారతదేశం, ప్రపంచం వరకు జూమ్ అవుట్ అవుతున్న మ్యాప్",
     stages: [
       { label: "లోకల్", title: "ఇంటికి దగ్గరగా", body: "మీ ప్రాంతంలోనే పార్సెల్స్, డాక్యుమెంట్లు." },
       { label: "రాష్ట్రం", title: "ఆంధ్రప్రదేశ్ అంతటా", body: "రాష్ట్రంలోని నగరాలు, పట్టణాలకు." },
